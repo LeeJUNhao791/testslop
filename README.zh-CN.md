@@ -37,6 +37,8 @@ JSON 明确区分逐文件错误、发现、覆盖范围和 Git 范围。相同�
 
 首版识别模块级 `test_*` 函数、`Test*` 类方法，以及直接导入的 `unittest.TestCase` 子类方法。不做动态收集、可达性证明、跨函数推断或任意别名推断。JS/Kotlin、其余候选规则、自动改写和 LLM 接入均未实现。
 
+接收者发生可见名称重绑定后，不再假设它调用的是标准 unittest 方法。显式定制 `failureException` 时，TS002 不会假称 unittest 调用抛出 AssertionError；Python `assert` 的判断仍独立保留。未知或非文本编码声明会形成逐文件错误并退出 2。
+
 ![真实 CLI 输出的编辑转录，输入为合成样例](docs/demo.gif)
 
 15 秒 GIF 是真实 CLI 输出的**编辑转录**，输入均为明确标注的合成样例，排版和停留时间经过编辑，不是实际 PR、设备或终端窗口录像。[原始命令和输出](docs/demo-transcript.json)；[实测性能与口径](docs/benchmark.md)。100ms 只是目标，不能当成速度承诺。

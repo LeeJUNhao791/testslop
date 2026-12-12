@@ -222,6 +222,68 @@ class CliTests(unittest.TestCase):
         code, report = self.report("test_link.py")
         self.assertEqual((code, report["files"][0]["errors"][0]["code"]), (2, "unsupported_path"))
 
+    def test_a4_codec_errors_preserve_findings_and_input_hashes(self):
+        for name, codec in (("test_base64.py", "base64_codec"), ("test_hex.py", "hex_codec"), ("test_unknown.py", "testslop_unknown_codec")):
+            self.write(name, f"# coding: {codec}\ndef test_value():\n    assert actual == expected\n")
+        self.write("test_block.py", "def test_value():\n    assert True\n")
+        hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in self.root.glob("*.py")}
+        code, report = self.report(".")
+        self.assertEqual((code, report["status"], report["coverage"]), (2, "unable", "partial"))
+        self.assertEqual((report["summary"]["blocking"], report["summary"]["errors"]), (1, 3))
+        self.assertEqual({item["path"]: item["sha256"] for item in report["files"]}, hashes)
+        self.assertEqual({path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in self.root.glob("*.py")}, hashes)
+        self.assertEqual([error["code"] for item in report["files"] for error in item["errors"]], ["decode_error"] * 3)
+        markdown = self.run_cli("check", ".")
+        self.assertEqual(markdown.returncode, 2)
+        self.assertEqual(markdown.stderr, "")
+        self.assertIn("TS001", markdown.stdout)
+        self.assertIn("decode_error", markdown.stdout)
+
+    def test_a4_custom_failure_and_rebound_receiver_are_valid_counterexamples(self):
+        custom = """from unittest import TestCase
+class TestCustom(TestCase):
+    failureException = ValueError
+    def test_value(self):
+        caught = False
+        try:
+            self.assertEqual(1, 2)
+        except ValueError:
+            caught = True
+        except AssertionError:
+            pass
+        assert caught
+"""
+        rebound = """from unittest import TestCase
+class CallbackError(Exception):
+    def assertTrue(self, value):
+        self.value = value
+class TestCallback(TestCase):
+    def test_value(self):
+        try:
+            raise CallbackError()
+        except CallbackError as self:
+            self.assertTrue(True)
+            assert self.value
+"""
+        default = """from unittest import TestCase as Case
+class TestDefault(Case):
+    def test_value(case):
+        case.assertTrue(True)
+        actual, expected = 1, 2
+        try:
+            case.assertEqual(actual, expected)
+        except AssertionError:
+            pass
+"""
+        for name, source in (("test_custom.py", custom), ("test_rebound.py", rebound), ("test_default.py", default)):
+            self.write(name, source)
+        hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in self.root.glob("*.py")}
+        code, report = self.report(".")
+        self.assertEqual((code, report["summary"]["blocking"]), (1, 2))
+        self.assertEqual([(item["path"], item["rule_id"]) for item in report["findings"]], [("test_default.py", "TS001"), ("test_default.py", "TS002")])
+        self.assertEqual({item["path"]: item["sha256"] for item in report["files"]}, hashes)
+        self.assertEqual({path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in self.root.glob("*.py")}, hashes)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@
       "stdout": "# testslop: ok (exit 0)\n\nScope: explicit_paths; coverage: complete_for_supported_scope.\nfiles=1, tests=1, blocking=0, review=0, errors=0.\n\nExit 0 means no blocking findings in the declared supported scope. Static hints do not prove test validity.\n",
       "stderr": "",
       "exit_code": 0,
-      "actual_elapsed_ms": 139.513,
+      "actual_elapsed_ms": 114.015,
       "edited_display_duration_ms": 5000
     },
     {
@@ -35,7 +35,7 @@
       "stdout": "# testslop: findings (exit 1)\n\nScope: explicit_paths; coverage: complete_for_supported_scope.\nfiles=1, tests=1, blocking=1, review=0, errors=0.\n\n- **blocking TS001** `fixtures/corpus/test_literals.py:5`: This assertion's literal-only condition is always truthy when evaluated.\n  Evidence: `assert 1 == 1`\n  Repair: Assert the actual observable result against an independent expected value.\n\nExit 0 means no blocking findings in the declared supported scope. Static hints do not prove test validity.\n",
       "stderr": "",
       "exit_code": 1,
-      "actual_elapsed_ms": 144.35,
+      "actual_elapsed_ms": 106.253,
       "edited_display_duration_ms": 5000
     },
     {
@@ -53,7 +53,7 @@
       "stdout": "# testslop: ok (exit 0)\n\nScope: explicit_paths; coverage: complete_for_supported_scope.\nfiles=1, tests=1, blocking=0, review=1, errors=0.\n\n- **review TS003** `fixtures/corpus/test_hint.py:7`: The explicit target name 'sut' is bound to a unittest mock and referenced by a later assertion; semantic SUT identity is unproven.\n  Evidence: `sut = Mock(return_value=3)`\n  Repair: Review whether the real target should run. Keep legitimate I/O boundary mocks and verify the real target's observable behavior.\n\nExit 0 means no blocking findings in the declared supported scope. Static hints do not prove test validity.\n",
       "stderr": "",
       "exit_code": 0,
-      "actual_elapsed_ms": 145.778,
+      "actual_elapsed_ms": 109.627,
       "edited_display_duration_ms": 5000
     }
   ]

@@ -51,6 +51,8 @@ Directories and Git mode select `test*.py`/`*_test.py` names. Test-shaped names 
 
 Recognized test shapes are module `test_*` functions and methods in `Test*` classes or direct imported `unittest.TestCase` subclasses. Known `pytest.raises`/`assertRaises` contexts, custom assertion helpers, null assertion methods, legitimate expected-exception flow and conditional skips are not treated as inherently bad tests. The preview does not perform runtime collection, reachability proofs, interprocedural analysis or arbitrary alias inference. JavaScript/Kotlin rules, the other proposed rule families, automatic rewriting and LLM integrations are future scope.
 
+Visible receiver rebinding prevents assuming standard unittest methods. TS002 does not infer AssertionError from unittest calls with an explicit `failureException` customization; Python `assert` remains independent. Unsupported/non-text encoding declarations produce unable/2 with per-file errors.
+
 ![Edited transcript of real CLI runs against synthetic fixtures](docs/demo.gif)
 
 The 15-second GIF is an **edited transcript** of actual CLI commands using explicitly synthetic fixtures, with edited layout/timing. It is not a recording of a real pull request, device, or terminal UI. [Captured commands/output](docs/demo-transcript.json). [Measured benchmark and method](docs/benchmark.md); 100 ms is an aspiration, not a latency guarantee.

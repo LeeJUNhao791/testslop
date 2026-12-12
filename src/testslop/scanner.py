@@ -46,6 +46,8 @@ class Bindings(ast.NodeVisitor):
             self.visit(node)
 
     def bind(self, name, value=None):
+        self.assigned.add(name)
+        self.writes[name] = self.writes.get(name, 0) + 1
         if name in self.names:
             self.names[name] = None
         else:
@@ -53,8 +55,6 @@ class Bindings(ast.NodeVisitor):
 
     def visit_Name(self, node):
         if isinstance(node.ctx, (ast.Store, ast.Del)):
-            self.assigned.add(node.id)
-            self.writes[node.id] = self.writes.get(node.id, 0) + 1
             self.bind(node.id)
 
     def visit_Import(self, node):
@@ -80,6 +80,14 @@ class Bindings(ast.NodeVisitor):
     def visit_ExceptHandler(self, node):
         if node.name:
             self.bind(node.name)
+        self.generic_visit(node)
+
+    visit_MatchAs = visit_ExceptHandler
+    visit_MatchStar = visit_ExceptHandler
+
+    def visit_MatchMapping(self, node):
+        if node.rest:
+            self.bind(node.rest)
         self.generic_visit(node)
 
     def resolve(self, node):
@@ -142,7 +150,8 @@ class Rules(ast.NodeVisitor):
 
     def assertion(self, node):
         return isinstance(node, ast.Assert) or (
-            isinstance(node, ast.Expr) and self.method(node.value) in ASSERT_METHODS
+            "failureException" not in self.overrides
+            and isinstance(node, ast.Expr) and self.method(node.value) in ASSERT_METHODS
         )
 
     def emit(self, rule_id, node, rationale, repair_hint, severity="blocking", end_line=None):
@@ -260,7 +269,7 @@ def scan_source(source, path, changed_lines=None):
     try:
         encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
         text = source.decode(encoding)
-    except (UnicodeError, SyntaxError) as error:
+    except (UnicodeError, SyntaxError, LookupError) as error:
         report.update(status="error", errors=[{"code": "decode_error", "message": str(error)}])
         return report
     try:

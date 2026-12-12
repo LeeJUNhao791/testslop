@@ -64,6 +64,7 @@
     "No interprocedural/custom assertion analysis, dynamic collection, JS/Kotlin rules, rewriting, or mutation engine.",
     "TS003 is review-only; syntax cannot establish semantic system-under-test identity.",
     "Known raises/assertRaises contexts are excluded; null assertion methods are not treated as slop.",
+    "Unittest swallowing requires no visible failureException customization; explicit receiver rebinding prevents standard-method identity.",
     "Git findings are restricted to changed assertion/try/mock-use spans; unchanged test flaws are outside this scope.",
     "Current worktree reads are not an atomic snapshot; hashes identify the bytes actually inspected."
   ]

@@ -6,5 +6,6 @@
 - Distinguish blocking findings from review hints and unsupported/unable coverage.
 - Git current-worktree scope against a recorded merge-base, including staged, unstaged and nonignored untracked tests, raw rename paths, changed lines and source hashes.
 - JSON and Markdown reports, synthetic fixtures, package/CLI checks and measured benchmark/demo tooling.
+- Report unsupported/non-text codecs as unable; avoid unproved unittest blocking conclusions after explicit failureException customization or receiver rebinding.
 
 This is a local review candidate. Independent reviews, hosted CI and publication are separate gates. There is no JavaScript/Kotlin analysis, mutation engine, automatic rewrite, LLM integration or proof of overall test validity.

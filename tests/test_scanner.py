@@ -166,6 +166,64 @@ class TestValue(u.TestCase):
         body = "sut = Mock()\nfor sut in real_targets:\n    assert sut() == 3"
         self.assertEqual(ids(scan(body, "from unittest.mock import Mock\n")), [])
 
+    def test_a4_nontext_and_unknown_codecs_are_decode_errors(self):
+        import hashlib
+        for codec in ("base64_codec", "hex_codec", "bz2_codec", "testslop_unknown_codec"):
+            source = f"# coding: {codec}\ndef test_value():\n    assert actual == expected\n".encode()
+            with self.subTest(codec=codec):
+                report = scan_source(source, "test_encoding.py")
+                self.assertEqual((report["status"], report["errors"][0]["code"]), ("error", "decode_error"))
+                self.assertEqual(report["sha256"], hashlib.sha256(source).hexdigest())
+                self.assertEqual(report["findings"], [])
+
+    def test_a4_custom_failure_exception_is_not_assumed_to_be_assertion_error(self):
+        templates = (
+            ("", "    failureException = ValueError\n", ""),
+            ("", "    failureException = CustomFailure\n", ""),
+            ("", "", "        self.failureException = CustomFailure\n"),
+            ("Case.failureException = CustomFailure\n", "", ""),
+            ("", "", ""),
+        )
+        for module_change, class_change, method_change in templates:
+            source = ("from unittest import TestCase as Case\n" + module_change + "class TestValue(Case):\n" + class_change
+                      + "    def test_value(self):\n" + method_change
+                      + "        try:\n            self.assertEqual(actual, expected)\n        except AssertionError:\n            pass\n")
+            if not (module_change or class_change or method_change):
+                source += "TestValue.failureException = CustomFailure\n"
+            with self.subTest(source=source):
+                self.assertEqual(ids(scan_source(source.encode(), "test_failure.py")), [])
+
+    def test_a4_custom_failure_exception_does_not_hide_python_assert_or_literal_checks(self):
+        source = """from unittest import TestCase
+class TestValue(TestCase):
+    failureException = ValueError
+    def test_value(self):
+        self.assertTrue(True)
+        try:
+            assert actual == expected
+        except AssertionError:
+            pass
+"""
+        self.assertEqual(ids(scan_source(source.encode(), "test_failure.py")), [("TS001", "blocking"), ("TS002", "blocking")])
+        source = source.replace("    failureException = ValueError\n", "").replace("assert actual == expected", "self.assertEqual(actual, expected)")
+        self.assertEqual(ids(scan_source(source.encode(), "test_default.py")), [("TS001", "blocking"), ("TS002", "blocking")])
+
+    def test_a4_all_explicit_receiver_bindings_remove_unittest_identity(self):
+        bodies = (
+            "try:\n    operation()\nexcept CallbackError as case:\n    case.assertTrue(True)",
+            "import callbacks as case\ncase.assertTrue(True)",
+            "from callbacks import receiver as case\ncase.assertTrue(True)",
+            "def case():\n    pass\ncase.assertTrue(True)",
+            "class case:\n    pass\ncase.assertTrue(True)",
+            "match callback:\n    case {'target': case}:\n        case.assertTrue(True)",
+            "match callbacks:\n    case [*case]:\n        case.assertTrue(True)",
+            "match callback:\n    case {**case}:\n        case.assertTrue(True)",
+        )
+        for body in bodies:
+            source = "from unittest import TestCase as Case\nclass TestValue(Case):\n    def test_value(case):\n" + textwrap.indent(body + "\n", "        ")
+            with self.subTest(body=body):
+                self.assertEqual(ids(scan_source(source.encode(), "test_binding.py")), [])
+
 
 if __name__ == "__main__":
     unittest.main()

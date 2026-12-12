@@ -5,9 +5,9 @@ Fixed original MIT synthetic corpus: 6 files, 1615 bytes. Two blocking findings 
 
 | Measurement | Samples | Git included | P50 ms | P95 ms |
 | --- | ---: | --- | ---: | ---: |
-| warm_in_process | 101 | false | 0.741 | 0.943 |
-| cold_process_explicit | 11 | false | 113.918 | 194.887 |
-| cold_process_git | 11 | true | 389.245 | 484.248 |
+| warm_in_process | 101 | false | 0.847 | 1.109 |
+| cold_process_explicit | 11 | false | 111.565 | 128.498 |
+| cold_process_git | 11 | true | 391.687 | 562.636 |
 
 perf_counter_ns; p50 median; p95 nearest rank; process-cold means a fresh interpreter, not flushed OS caches; no samples dropped.
 
