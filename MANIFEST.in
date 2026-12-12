@@ -1,0 +1,6 @@
+include LICENSE README.md README.zh-CN.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+recursive-include tests *.py
+recursive-include fixtures *.py *.js *.md
+recursive-include tools *.py
+recursive-include docs *.md *.json *.gif
+recursive-include .github *.yml *.md

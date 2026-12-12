@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.1.0rc1",
+  "status": "unable",
+  "exit_code": 2,
+  "coverage": "none",
+  "scope": {
+    "mode": "explicit_paths",
+    "path_basis": "working_directory",
+    "line_scope": "all",
+    "ignored_paths": [],
+    "selection": "selected_tests"
+  },
+  "summary": {
+    "files": 2,
+    "checked_files": 0,
+    "test_functions": 0,
+    "blocking": 0,
+    "review": 0,
+    "errors": 2
+  },
+  "files": [
+    {
+      "path": "fixtures/unsupported/test_parse.py",
+      "status": "error",
+      "sha256": "9d3ad63c94e8a4cd85b533039d52bba76bd5e00a7a23bccf4f78463edeeb9b0e",
+      "bytes": 90,
+      "test_functions": 0,
+      "assertions_analyzed": 0,
+      "findings": [],
+      "errors": [
+        {
+          "code": "parse_error",
+          "line": 2,
+          "message": "invalid syntax"
+        }
+      ],
+      "changed_lines": null
+    },
+    {
+      "path": "fixtures/unsupported/test_widget.test.js",
+      "status": "error",
+      "bytes": 133,
+      "sha256": "3208c3e56b79ae638f671c4b3bb9d81154f2c134142b1f9e761f85760725d857",
+      "test_functions": 0,
+      "assertions_analyzed": 0,
+      "findings": [],
+      "errors": [
+        {
+          "code": "unsupported_language",
+          "message": "This preview supports Python source only; this input was not analyzed."
+        }
+      ],
+      "changed_lines": null
+    }
+  ],
+  "findings": [],
+  "errors": [],
+  "limitations": [
+    "Static syntax hints do not prove overall test validity, collection, reachability, or runtime behavior.",
+    "Only module test_* functions and methods in Test* classes/direct imported unittest.TestCase subclasses are recognized.",
+    "No interprocedural/custom assertion analysis, dynamic collection, JS/Kotlin rules, rewriting, or mutation engine.",
+    "TS003 is review-only; syntax cannot establish semantic system-under-test identity.",
+    "Known raises/assertRaises contexts are excluded; null assertion methods are not treated as slop.",
+    "Git findings are restricted to changed assertion/try/mock-use spans; unchanged test flaws are outside this scope.",
+    "Current worktree reads are not an atomic snapshot; hashes identify the bytes actually inspected."
+  ]
+}

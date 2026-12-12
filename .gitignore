@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.cache/
+.testslop-tmp/
+build/
+dist/
+evidence/
+final/

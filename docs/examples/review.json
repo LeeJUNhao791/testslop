@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.1.0rc1",
+  "status": "ok",
+  "exit_code": 0,
+  "coverage": "complete_for_supported_scope",
+  "scope": {
+    "mode": "explicit_paths",
+    "path_basis": "working_directory",
+    "line_scope": "all",
+    "ignored_paths": [],
+    "selection": "selected_tests"
+  },
+  "summary": {
+    "files": 1,
+    "checked_files": 1,
+    "test_functions": 1,
+    "blocking": 0,
+    "review": 1,
+    "errors": 0
+  },
+  "files": [
+    {
+      "path": "fixtures/corpus/test_hint.py",
+      "status": "checked",
+      "sha256": "24d4be454c53d835bc3ae52bd3a9f7bd2a4d7debf1ab648f1d287c26de1ee10b",
+      "bytes": 201,
+      "test_functions": 1,
+      "assertions_analyzed": 1,
+      "findings": [
+        {
+          "rule_id": "TS003",
+          "severity": "review",
+          "path": "fixtures/corpus/test_hint.py",
+          "line": 7,
+          "end_line": 8,
+          "column": 5,
+          "rationale": "The explicit target name 'sut' is bound to a unittest mock and referenced by a later assertion; semantic SUT identity is unproven.",
+          "evidence": "sut = Mock(return_value=3)",
+          "repair_hint": "Review whether the real target should run. Keep legitimate I/O boundary mocks and verify the real target's observable behavior."
+        }
+      ],
+      "errors": [],
+      "changed_lines": null
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "TS003",
+      "severity": "review",
+      "path": "fixtures/corpus/test_hint.py",
+      "line": 7,
+      "end_line": 8,
+      "column": 5,
+      "rationale": "The explicit target name 'sut' is bound to a unittest mock and referenced by a later assertion; semantic SUT identity is unproven.",
+      "evidence": "sut = Mock(return_value=3)",
+      "repair_hint": "Review whether the real target should run. Keep legitimate I/O boundary mocks and verify the real target's observable behavior."
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Static syntax hints do not prove overall test validity, collection, reachability, or runtime behavior.",
+    "Only module test_* functions and methods in Test* classes/direct imported unittest.TestCase subclasses are recognized.",
+    "No interprocedural/custom assertion analysis, dynamic collection, JS/Kotlin rules, rewriting, or mutation engine.",
+    "TS003 is review-only; syntax cannot establish semantic system-under-test identity.",
+    "Known raises/assertRaises contexts are excluded; null assertion methods are not treated as slop.",
+    "Git findings are restricted to changed assertion/try/mock-use spans; unchanged test flaws are outside this scope.",
+    "Current worktree reads are not an atomic snapshot; hashes identify the bytes actually inspected."
+  ]
+}
