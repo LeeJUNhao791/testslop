@@ -19,7 +19,8 @@ class CliTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.env = dict(os.environ, PYTHONPATH=str(PROJECT / "src"), PYTHONDONTWRITEBYTECODE="1",
-                        GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0")
+                        GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0",
+                        GIT_CEILING_DIRECTORIES=str(scratch))
 
     def write(self, path, content):
         target = self.root / path
@@ -178,6 +179,8 @@ class CliTests(unittest.TestCase):
         self.init_git()
         self.write("README.md", "Synthetic fixture\n")
         self.commit("synthetic baseline")
+        code, report = self.report("--base", "main")
+        self.assertEqual((code, report["errors"], report["scope"]["selection"]), (0, [], "no_current_test_inputs"))
         self.write("test_js.test.js", "not supported")
         code, report = self.report("--base", "main")
         self.assertEqual((code, report["files"][0]["errors"][0]["code"]), (2, "unsupported_language"))
