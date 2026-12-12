@@ -61,7 +61,7 @@ def main():
             run([str(python), "-m", "pip", "install", "--no-deps", str(artifact)], env)
             run([str(python), "-m", "pip", "check"], env)
             version = run([str(entry), "--version"], env, capture_output=True, text=True).stdout.strip()
-            if version != "testslop 0.1.0rc1":
+            if version != "testslop 0.1.0rc2":
                 raise SystemExit(f"Unexpected installed version: {version}")
             code = "import hashlib,json,pathlib,testslop; from importlib.metadata import metadata; p=pathlib.Path(testslop.__file__).parent; m=metadata('testslop'); print(json.dumps({'hashes': {f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.glob('*.py')}, 'dependencies': m.get_all('Requires-Dist', []), 'license':m.get('License-Expression')}))"
             installed = json.loads(run([str(python), "-B", "-I", "-c", code], env, capture_output=True, text=True).stdout)

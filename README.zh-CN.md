@@ -4,7 +4,7 @@
 
 面向 Python unittest/pytest 源码的只读静态质量提示工具。只使用标准库 AST 解析，不导入、执行或改写被检测试。它补充 mutant-capsule 这类运行时工具，不重复实现变异测试引擎。
 
-预览候选名为 **v0.1.0-preview.1**；Python 打包会将此写法规范化为 **0.1.0rc1**，因此 wheel、sdist 和 CLI 显示后者。首版范围很窄，退出 0 不等于测试真实有效或整个仓库没有问题。
+本次预览候选（GitHub tag）为 **v0.1.0-preview.2**；Python 打包会将此写法规范化为 **0.1.0rc2**，因此 wheel、sdist 和 CLI 显示后者。首版范围很窄，退出 0 不等于测试真实有效或整个仓库没有问题。
 
 ```sh
 python -m pip install .
@@ -42,6 +42,8 @@ JSON 明确区分逐文件错误、发现、覆盖范围和 Git 范围。相同�
 ![真实 CLI 输出的编辑转录，输入为合成样例](docs/demo.gif)
 
 15 秒 GIF 是真实 CLI 输出的**编辑转录**，输入均为明确标注的合成样例，排版和停留时间经过编辑，不是实际 PR、设备或终端窗口录像。[原始命令和输出](docs/demo-transcript.json)；[实测性能与口径](docs/benchmark.md)。100ms 只是目标，不能当成速度承诺。
+
+GIF、转录和性能数据保留为 **0.1.0rc1 基线**；本次候选未重测性能。
 
 ```sh
 python -m unittest discover -s tests -v

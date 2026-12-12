@@ -4,7 +4,7 @@
 
 Read-only, explainable static quality hints for Python unittest/pytest source. It parses tests with the standard-library AST; it never imports, executes, or rewrites them. It complements runtime tools such as mutant-capsule, without implementing another mutation engine.
 
-Preview candidate: **v0.1.0-preview.1**. Python packaging normalizes this spelling to **0.1.0rc1**, which is the wheel/sdist/CLI version. This preview has a narrow supported scope; an exit 0 does not prove that a test is useful or correct.
+Preview candidate (GitHub tag): **v0.1.0-preview.2**. Python packaging normalizes this spelling to **0.1.0rc2**, which is the wheel/sdist/CLI version. This preview has a narrow supported scope; an exit 0 does not prove that a test is useful or correct.
 
 ```sh
 python -m pip install .
@@ -56,6 +56,8 @@ Visible receiver rebinding prevents assuming standard unittest methods. TS002 do
 ![Edited transcript of real CLI runs against synthetic fixtures](docs/demo.gif)
 
 The 15-second GIF is an **edited transcript** of actual CLI commands using explicitly synthetic fixtures, with edited layout/timing. It is not a recording of a real pull request, device, or terminal UI. [Captured commands/output](docs/demo-transcript.json). [Measured benchmark and method](docs/benchmark.md); 100 ms is an aspiration, not a latency guarantee.
+
+The demo, transcript and benchmark artifacts remain the **0.1.0rc1 baseline**. This candidate has no new performance measurements.
 
 ```sh
 python -m unittest discover -s tests -v
