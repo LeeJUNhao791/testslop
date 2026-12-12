@@ -111,7 +111,12 @@ def literal(node):
         return not literal(node.operand)
     if isinstance(node, ast.BoolOp):
         values = [literal(value) for value in node.values]
-        return all(values) if isinstance(node.op, ast.And) else any(values)
+        for value in values:
+            if isinstance(node.op, ast.And) and not value:
+                return value
+            if isinstance(node.op, ast.Or) and value:
+                return value
+        return values[-1]
     if isinstance(node, ast.Compare):
         values = [literal(value) for value in [node.left, *node.comparators]]
         for left, op, right in zip(values, node.ops, values[1:]):

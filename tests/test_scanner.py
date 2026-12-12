@@ -31,6 +31,29 @@ class ScannerTests(unittest.TestCase):
             with self.subTest(expression=expression):
                 self.assertEqual(ids(scan("assert " + expression)), [])
 
+    def test_literal_boolean_operations_preserve_operand_values(self):
+        for expression in ("(0 or 2) == 2", "(2 and 3) == 3", "(0 and 2) == 0", "(2 or 3) == 2",
+                           "(0 or '' or [2]) == [2]", "((0 or 2) and 3) == 3"):
+            with self.subTest(expression=expression):
+                self.assertEqual(ids(scan("assert " + expression)), [("TS001", "blocking")])
+        for expression in ("(0 or 2) == True", "(2 and 3) == True", "(True or result) == True",
+                           "(False and result) == False", "(True or operation()) == True"):
+            with self.subTest(expression=expression):
+                self.assertEqual(ids(scan("assert " + expression)), [])
+
+    def test_unittest_literal_boolean_comparisons_preserve_operand_values(self):
+        source = """import unittest
+class TestValue(unittest.TestCase):
+    def test_value(self):
+        self.assertEqual(0 or 2, 2)
+        self.assertEqual(0 or 2, True)
+        self.assertEqual(2 and 3, 3)
+        self.assertEqual(2 and 3, True)
+"""
+        report = scan_source(source.encode(), "test_case.py")
+        self.assertEqual([(finding["rule_id"], finding["line"]) for finding in report["findings"]],
+                         [("TS001", 4), ("TS001", 6)])
+
     def test_unittest_alias_and_null_contract(self):
         source = """from unittest import TestCase as Case
 class TestValue(Case):
