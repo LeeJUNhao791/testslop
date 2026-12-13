@@ -10,3 +10,7 @@ evidence/
 evidence-r2/
 final/
 final-r2/
+.DS_Store
+Thumbs.db
+.env*
+_validation/
