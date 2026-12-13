@@ -2,6 +2,10 @@
 
 [中文说明](README.zh-CN.md)
 
+[![CI](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/testslop?include_prereleases)](https://github.com/LeeJUNhao791/testslop/releases)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Read-only, explainable static quality hints for Python unittest/pytest source. It parses tests with the standard-library AST; it never imports, executes, or rewrites them. It complements runtime tools such as mutant-capsule, without implementing another mutation engine.
 
 Preview candidate (GitHub tag): **v0.1.0-preview.2**. Python packaging normalizes this spelling to **0.1.0rc2**, which is the wheel/sdist/CLI version. This preview has a narrow supported scope; an exit 0 does not prove that a test is useful or correct.

@@ -2,6 +2,10 @@
 
 [English](README.md)
 
+[![CI](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/testslop?include_prereleases)](https://github.com/LeeJUNhao791/testslop/releases)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 面向 Python unittest/pytest 源码的只读静态质量提示工具。只使用标准库 AST 解析，不导入、执行或改写被检测试。它补充 mutant-capsule 这类运行时工具，不重复实现变异测试引擎。
 
 本次预览候选（GitHub tag）为 **v0.1.0-preview.2**；Python 打包会将此写法规范化为 **0.1.0rc2**，因此 wheel、sdist 和 CLI 显示后者。首版范围很窄，退出 0 不等于测试真实有效或整个仓库没有问题。
@@ -22,6 +26,20 @@ testslop check path/to/test_file.py --json
 | TS003 | 明确叫 `sut`、`subject`、`system_under_test` 的变量直接绑定到已导入的 Mock/MagicMock/AsyncMock，后续断言引用了它 | 仅供人工检查 |
 
 每条发现包含规则 ID、路径、行号/范围、理由、源码证据和修改建议。TS003 无法证明变量就是语义上的被测对象；需要人工判断。合法 I/O 边界 mock 不会仅因使用 mock 而被判错。`assertIsNotNone` 等空值契约、已识别 `raises/assertRaises`、自定义断言辅助、合法预期异常流程和条件 skip 不会被一概视为虚假测试。
+
+```python
+# 合成 TS001 示例
+def test_total():
+    assert 1 == 1
+```
+
+```text
+testslop check fixtures/corpus/test_literals.py
+# blocking TS001 fixtures/corpus/test_literals.py:5
+# exit 1
+```
+
+[完整 JSON 示例](docs/examples/blocking.json) · [Markdown 示例](docs/examples/blocking.md) · [规则边界](docs/rules.md)
 
 | 退出码 | 含义 |
 | --- | --- |
