@@ -3,12 +3,12 @@
 [中文说明](README.zh-CN.md)
 
 [![CI](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/testslop/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/testslop?include_prereleases)](https://github.com/LeeJUNhao791/testslop/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/testslop)](https://github.com/LeeJUNhao791/testslop/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Read-only, explainable static quality hints for Python unittest/pytest source. It parses tests with the standard-library AST; it never imports, executes, or rewrites them. It complements runtime tools such as mutant-capsule, without implementing another mutation engine.
 
-Preview candidate (GitHub tag): **v0.1.0-preview.2**. Python packaging normalizes this spelling to **0.1.0rc2**, which is the wheel/sdist/CLI version. This preview has a narrow supported scope; an exit 0 does not prove that a test is useful or correct.
+Stable release: **v0.1.0** (`0.1.0` for wheel/sdist/CLI). This release has a narrow supported scope; an exit 0 does not prove that a test is useful or correct.
 
 ```sh
 python -m pip install .
@@ -53,7 +53,7 @@ JSON separates file errors, findings, coverage and scope. Ordering is determinis
 
 Directories and Git mode select `test*.py`/`*_test.py` names. Test-shaped names with other extensions, such as `test_widget.test.js` or `WidgetTest.kt`, produce unable rather than a quiet clean result. Other file names are listed as ignored. Explicit Python file paths can have any name. Common dependency/build/cache directories are excluded in directory mode; [details](docs/rules.md).
 
-Recognized test shapes are module `test_*` functions and methods in `Test*` classes or direct imported `unittest.TestCase` subclasses. Known `pytest.raises`/`assertRaises` contexts, custom assertion helpers, null assertion methods, legitimate expected-exception flow and conditional skips are not treated as inherently bad tests. The preview does not perform runtime collection, reachability proofs, interprocedural analysis or arbitrary alias inference. JavaScript/Kotlin rules, the other proposed rule families, automatic rewriting and LLM integrations are future scope.
+Recognized test shapes are module `test_*` functions and methods in `Test*` classes or direct imported `unittest.TestCase` subclasses. Known `pytest.raises`/`assertRaises` contexts, custom assertion helpers, null assertion methods, legitimate expected-exception flow and conditional skips are not treated as inherently bad tests. The tool does not perform runtime collection, reachability proofs, interprocedural analysis or arbitrary alias inference. JavaScript/Kotlin rules, the other proposed rule families, automatic rewriting and LLM integrations are future scope.
 
 Visible receiver rebinding prevents assuming standard unittest methods. TS002 does not infer AssertionError from unittest calls with an explicit `failureException` customization; Python `assert` remains independent. Unsupported/non-text encoding declarations produce unable/2 with per-file errors.
 
@@ -61,7 +61,7 @@ Visible receiver rebinding prevents assuming standard unittest methods. TS002 do
 
 The 15-second GIF is an **edited transcript** of actual CLI commands using explicitly synthetic fixtures, with edited layout/timing. It is not a recording of a real pull request, device, or terminal UI. [Captured commands/output](docs/demo-transcript.json). [Measured benchmark and method](docs/benchmark.md); 100 ms is an aspiration, not a latency guarantee.
 
-The demo, transcript and benchmark artifacts remain the **0.1.0rc1 baseline**. This candidate has no new performance measurements.
+The demo, transcript and benchmark artifacts remain the **0.1.0rc1 baseline**. This release has no new performance measurements.
 
 ```sh
 python -m unittest discover -s tests -v

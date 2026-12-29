@@ -54,6 +54,10 @@ class CliTests(unittest.TestCase):
         self.git("add", "--all")
         self.git("commit", "-m", message)
 
+    def test_version_flag(self):
+        result = self.run_cli("--version")
+        self.assertEqual((result.returncode, result.stdout.strip(), result.stderr), (0, "testslop 0.1.0", ""))
+
     def test_explicit_clean_and_blocking_outputs_match_input_hashes(self):
         target = self.write("test_space [x].py", "raise RuntimeError('never execute')\ndef test_value():\n    assert actual == 2\n")
         before = hashlib.sha256(target.read_bytes()).hexdigest()

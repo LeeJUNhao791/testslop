@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.1.0] - 2026-12-29
+
+- Promoted **testslop** from `v0.1.0-preview.2` (`0.1.0rc2`) to stable `v0.1.0` (`pyproject.toml`, `testslop.__version__`, `testslop --version`, and `tools/verify_packages.py`), preserving all narrow read-only AST boundaries.
+- Added a CLI `--version` regression test in `tests/test_cli.py`.
+- Consolidated post-preview updates: CI/release/license badges in `README.md` and `README.zh-CN.md`, hardened `.gitignore` rules, and community guidelines (`CODE_OF_CONDUCT.md` and GitHub templates; #3).
+- Updated `README.md`, `README.zh-CN.md`, and `SECURITY.md` release badges and wording for stable `v0.1.0` while preserving exact equal-line bilingual README parity; existing demo/transcript and benchmark artifacts remain the `0.1.0rc1` baseline.
+
 ## v0.1.0-preview.2 / Python 0.1.0rc2 — candidate 2026-12-12
 
 - Fix TS001 literal `and`/`or` folding to preserve Python's selected operand value, correcting false positives and false negatives in nested literal comparisons.
